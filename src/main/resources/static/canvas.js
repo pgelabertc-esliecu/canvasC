@@ -9,7 +9,6 @@ let canvasHeightInput = document.getElementById('canvas-height');
 let undoBtn = document.getElementById('undo-btn');
 let redoBtn = document.getElementById('redo-btn');
 
-// --- R03: Guardar y restaurar configuración del editor ---
 function saveEditorConfig() {
     if (!toolSelect) return;
     localStorage.setItem('editor_config', JSON.stringify({
@@ -32,7 +31,6 @@ function loadEditorConfig() {
     if (config.fill !== undefined) fillCheckbox.checked = config.fill;
     if (config.color !== undefined) colorPicker.value = config.color;
 
-    // Si es un dibujo nuevo (sin datos guardados), restaurar también ancho y alto
     if (!canvas.getAttribute('data-shapes') && canvasWidthInput && canvasHeightInput) {
         if (config.width) {
             canvasWidthInput.value = config.width;
