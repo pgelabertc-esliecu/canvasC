@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Mis Dibujos</title>
+</head>
+<body class="container">
+
+<p>
+    <a class="btn btn-primary" th:href="@{/index}">Nuevo Dibujo</a>
+    <a class="btn btn-primary" th:href="@{/dibuixos/meus}">Mis Dibujos</a>
+    <a class="btn btn-primary" th:href="@{/dibuixos/tots}">Todos los Dibujos</a>
+    <a class="btn btn-primary" th:href="@{/logout}">Cerrar Sesión</a>
+    <span th:if="${username != null}" th:text="'Usuario: ' + ${username}"></span>
+</p>
+
+<h1>Mis Dibujos</h1>
+
+<p th:if="${#lists.isEmpty(dibuixos)}">Todavía no has creado ningún dibujo.</p>
+
+<table th:if="${!#lists.isEmpty(dibuixos)}" class="table">
+    <thead>
+    <tr>
+        <th>Nombre del dibujo</th>
+        <th>Nº de objetos</th>
+        <th>Fecha de creación</th>
+        <th>Fecha de modificación</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="d : ${dibuixos}">
+        <td th:text="${d.name}"></td>
+        <td th:text="${d.objectCount}"></td>
+        <td th:text="${#temporals.format(d.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+        <td th:text="${#temporals.format(d.updatedAt, 'dd/MM/yyyy HH:mm')}"></td>
+        <td>
+            <a class="btn btn-primary" th:href="@{'/dibuixos/' + ${d.id}}">Ver / Editar</a>
+            <form th:action="@{'/dibuixos/esborrar/' + ${d.id}}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-primary">Borrar</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
